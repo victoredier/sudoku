@@ -1,19 +1,31 @@
 import React from 'react';
 
-export default function Keypad({ onInput }) {
+export default function Keypad({ onInput, board }) {
   const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  const getNumberCount = (num) => {
+    if (!board) return 0;
+    return board.flat().filter(n => n === num).length;
+  };
 
   return (
     <div className="grid grid-cols-5 gap-2 w-full max-w-sm mx-auto mt-6 px-4">
-      {numbers.map((num) => (
-        <button
-          key={num}
-          onClick={() => onInput(num)}
-          className="bg-slate-800 text-slate-200 text-2xl font-semibold py-3 sm:py-4 rounded-xl shadow-md hover:bg-slate-700 active:bg-sky-600 active:scale-95 transition-all outline-none"
-        >
-          {num}
-        </button>
-      ))}
+      {numbers.map((num) => {
+        const isComplete = getNumberCount(num) >= 9;
+        return (
+          <button
+            key={num}
+            onClick={() => onInput(num)}
+            className={`text-2xl font-semibold py-3 sm:py-4 rounded-xl shadow-md transition-all outline-none ${
+              isComplete
+                ? 'bg-slate-800/30 text-slate-600'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700 active:bg-sky-600 active:scale-95'
+            }`}
+          >
+            {num}
+          </button>
+        );
+      })}
       <button
         onClick={() => onInput(0)}
         className="bg-slate-800/80 text-red-400 text-lg font-bold py-3 sm:py-4 rounded-xl shadow-md hover:bg-slate-700 active:bg-red-500/50 active:scale-95 transition-all outline-none flex items-center justify-center gap-1 leading-none"

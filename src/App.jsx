@@ -128,7 +128,7 @@ export default function App() {
         </div>
         
         <div className="w-full mt-4 flex-grow flex flex-col justify-end pb-8">
-          <Keypad onInput={handleInput} />
+          <Keypad onInput={handleInput} board={board} />
         </div>
       </main>
     </div>
