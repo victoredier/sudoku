@@ -671,20 +671,25 @@ export default function App() {
   ]);
 
   const handleAutoFillNotes = useCallback(() => {
-    if (game.isWon || game.isGameOver) return;
+    if (isPaused || game.isWon || game.isGameOver) return;
+    const computed = computeAllCandidates(game.board);
+    const unchanged = JSON.stringify(computed) === JSON.stringify(game.notes);
+    if (unchanged) {
+      showToast('Las notas posibles ya están actualizadas', 'info', 2000);
+      return;
+    }
     const snapshot = {
       board: cloneBoard(game.board),
       notes: cloneNotes(game.notes),
     };
-    const computed = computeAllCandidates(game.board);
     setGame((prev) => ({
       ...prev,
       notes: computed,
       history: [...prev.history.slice(-149), snapshot],
     }));
-    showToast('Notas candidatas rellenadas', 'info', 2200);
+    showToast('Notas rellenadas con los valores posibles', 'info', 2200);
     triggerHaptic(settings.haptics, 12);
-  }, [game.board, game.notes, game.isWon, game.isGameOver, settings.haptics, showToast]);
+  }, [isPaused, game.board, game.notes, game.isWon, game.isGameOver, settings.haptics, showToast]);
 
   const handleClearNotes = useCallback(() => {
     const snapshot = {
@@ -733,6 +738,9 @@ export default function App() {
       } else if (e.key.toLowerCase() === 'n') {
         e.preventDefault();
         handleToggleNotes();
+      } else if (e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        handleAutoFillNotes();
       } else if (e.key.toLowerCase() === 'f') {
         e.preventDefault();
         handleToggleFastMode();
@@ -770,6 +778,7 @@ export default function App() {
     handleDigitPress,
     handleErase,
     handleToggleNotes,
+    handleAutoFillNotes,
     handleToggleFastMode,
     handleHint,
   ]);
@@ -943,6 +952,7 @@ export default function App() {
           onUndo={handleUndo}
           notesMode={notesMode}
           onToggleNotes={handleToggleNotes}
+          onAutoFillNotes={handleAutoFillNotes}
           fastMode={fastMode}
           onToggleFastMode={handleToggleFastMode}
           onHint={handleHint}

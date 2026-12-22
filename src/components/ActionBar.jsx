@@ -1,11 +1,12 @@
 import React from 'react';
-import { UndoIcon, PencilIcon, BoltIcon, LightbulbIcon } from './Icons';
+import { UndoIcon, PencilIcon, SparklesIcon, BoltIcon, LightbulbIcon } from './Icons';
 
 export default function ActionBar({
   canUndo,
   onUndo,
   notesMode,
   onToggleNotes,
+  onAutoFillNotes,
   fastMode,
   onToggleFastMode,
   onHint,
@@ -15,7 +16,8 @@ export default function ActionBar({
     {
       id: 'btn-undo',
       label: 'Deshacer',
-      icon: <UndoIcon size={19} />,
+      ariaLabel: 'Deshacer último movimiento',
+      icon: <UndoIcon size={18} />,
       onClick: onUndo,
       active: false,
       isDisabled: disabled || !canUndo,
@@ -24,16 +26,28 @@ export default function ActionBar({
     {
       id: 'btn-notes',
       label: 'Notas',
-      icon: <PencilIcon size={19} />,
+      ariaLabel: 'Alternar modo notas',
+      icon: <PencilIcon size={18} />,
       onClick: onToggleNotes,
       active: notesMode,
       isDisabled: disabled,
       badge: notesMode ? 'ON' : null,
     },
     {
+      id: 'btn-auto-notes',
+      label: 'Autonotas',
+      ariaLabel: 'Autollenar notas con los valores posibles',
+      icon: <SparklesIcon size={18} />,
+      onClick: onAutoFillNotes,
+      active: false,
+      isDisabled: disabled,
+      badge: null,
+    },
+    {
       id: 'btn-fast-mode',
       label: 'Fijar',
-      icon: <BoltIcon size={19} />,
+      ariaLabel: 'Alternar modo fijar número',
+      icon: <BoltIcon size={18} />,
       onClick: onToggleFastMode,
       active: fastMode,
       isDisabled: disabled,
@@ -42,7 +56,8 @@ export default function ActionBar({
     {
       id: 'btn-hint',
       label: 'Pista',
-      icon: <LightbulbIcon size={19} />,
+      ariaLabel: 'Obtener pista lógica',
+      icon: <LightbulbIcon size={18} />,
       onClick: onHint,
       active: false,
       isDisabled: disabled,
@@ -52,7 +67,7 @@ export default function ActionBar({
 
   return (
     <div
-      className="grid grid-cols-4 gap-2 w-full max-w-[468px] mx-auto"
+      className="grid grid-cols-5 gap-1.5 sm:gap-2 w-full max-w-[468px] mx-auto"
       role="toolbar"
       aria-label="Herramientas de juego"
     >
@@ -63,8 +78,9 @@ export default function ActionBar({
           type="button"
           onClick={btn.onClick}
           disabled={btn.isDisabled}
+          aria-label={btn.ariaLabel}
           aria-pressed={btn.active}
-          className="relative flex flex-col items-center justify-center gap-0.5 py-2 rounded-xl transition-all active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          className="relative flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 rounded-xl transition-all active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             backgroundColor: btn.active ? 'var(--accent-soft)' : 'var(--bg-surface)',
             color: btn.active ? 'var(--accent-text)' : 'var(--text-primary)',
@@ -74,7 +90,7 @@ export default function ActionBar({
         >
           {btn.badge && (
             <span
-              className="absolute top-1 right-1.5 text-[9px] font-bold tracking-wider px-1 rounded"
+              className="absolute top-1 right-1 text-[8px] font-bold tracking-wider px-1 rounded"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: '#ffffff',
@@ -84,7 +100,9 @@ export default function ActionBar({
             </span>
           )}
           {btn.icon}
-          <span className="text-[11px] font-semibold leading-tight">{btn.label}</span>
+          <span className="text-[10px] sm:text-[11px] font-semibold leading-tight whitespace-nowrap">
+            {btn.label}
+          </span>
         </button>
       ))}
     </div>
