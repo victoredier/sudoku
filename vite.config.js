@@ -9,28 +9,35 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon-192.png', 'icon-512.png'],
+      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        cleanupOutdatedCaches: true,
+      },
       manifest: {
-        name: 'Sudoku PWA',
+        name: 'Sudoku Offline',
         short_name: 'Sudoku',
-        description: 'A minimalist Sudoku game',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        description: 'Juego de Sudoku 100% offline con dificultad calibrada y diseño móvil',
+        lang: 'es',
+        theme_color: '#0b1120',
+        background_color: '#0b1120',
         display: 'standalone',
+        orientation: 'portrait',
+        start_url: '/',
         icons: [
           {
             src: '/icon-192.png',
             sizes: '192x192',
             type: 'image/png',
-            purpose: 'any maskable'
+            purpose: 'any maskable',
           },
           {
             src: '/icon-512.png',
             sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      }
-    })
-  ]
+            type: 'image/png',
+          },
+        ],
+      },
+    }),
+  ],
 });
